@@ -1,0 +1,163 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #243b55, #141e30);
+  color: #fff;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 15px;
+  padding: 30px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  animation: fadeIn 1s ease;
+}
+
+h1 {
+  font-size: 26px;
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  font-size: 14px;
+  text-align: center;
+  color: #b0c4de;
+  margin-bottom: 20px;
+}
+
+.section {
+  margin-bottom: 20px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  margin-bottom: 10px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+input::placeholder, textarea::placeholder {
+  color: #d0d0d0;
+}
+
+textarea {
+  height: 70px;
+  resize: none;
+}
+
+.password-box {
+  position: relative;
+}
+
+.password-box input {
+  padding-right: 35px;
+}
+
+.toggle-eye {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.btn {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.btn.primary { background: #007bff; color: white; }
+.btn.success { background: #28a745; color: white; }
+.btn.danger { background: #dc3545; color: white; }
+.btn.outline { background: transparent; border: 2px solid #fff; color: #fff; }
+
+.btn:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+#keyStatus {
+  margin-top: 10px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Notifikasi gaya lama (fade in/out tengah atas) */
+#notif {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #28a745;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 999;
+}
+
+#notif.error { background: #dc3545; }
+
+/* Hasil data */
+#hasil {
+  display: none;
+  text-align: left;
+  margin-top: 20px;
+}
+
+#hasil p {
+  background: rgba(255, 255, 255, 0.12);
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+/* Animasi */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.fade-container.show {
+  display: block;
+  animation: fadeUp 0.4s ease;
+}
+
+.fade-container.hide {
+  animation: fadeDown 0.4s ease;
+  opacity: 0;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeDown {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(10px); }
+}

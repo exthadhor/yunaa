@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Penyimpanan Data Aman - Enkripsi End-to-End</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <h1>🔒 Penyimpanan Data Aman</h1>
+    <p class="subtitle">Implementasi Enkripsi End-to-End menggunakan Firebase</p>
+
+    <div class="section">
+      <label for="keyInput">Kunci Rahasia (min. 5 karakter):</label>
+      <div class="password-box">
+        <input type="password" id="keyInput" placeholder="Masukkan kunci rahasia...">
+        <span id="toggleKey" class="toggle-eye">👁️</span>
+      </div>
+      <button id="btnSetKey" class="btn primary">Gunakan Kunci</button>
+      <div id="keyStatus"></div>
+    </div>
+
+    <hr>
+
+    <div class="section">
+      <input id="nama" placeholder="Masukkan nama">
+      <textarea id="pesan" placeholder="Masukkan pesan rahasia..."></textarea>
+      <button id="btnSimpan" class="btn success">Simpan Data</button>
+    </div>
+
+    <div id="notif"></div>
+
+    <hr>
+
+    <div class="section">
+      <button id="btnLihat" class="btn outline">Lihat Data</button>
+      <button id="btnTutup" class="btn danger" style="display:none;">Tutup Data</button>
+    </div>
+
+    <div id="hasil" class="fade-container"></div>
+  </div>
+
+  <!-- CryptoJS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+  <!-- Firebase -->
+  <script type="module" src="script.js"></script>
+</body>
+</html>
